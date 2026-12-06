@@ -19,7 +19,6 @@ Using a **Lazy Loading** design for LoRA adapters, the system dynamically downlo
 
 ```text
 ├── .gitignore
-├── .python-version
 ├── examples/
 │   ├── 1.jpg
 │   ├── A.jpeg
@@ -52,9 +51,6 @@ Using a **Lazy Loading** design for LoRA adapters, the system dynamically downlo
 │   ├── pipeline_qwenimage_edit_plus.py
 │   ├── qwen_fa3_processor.py
 │   └── transformer_qwenimage.py
-├── src/
-│   └── qwen_image_edit_2511_loras_fast/
-│       └── __init__.py
 ├── app.py
 ├── index.html
 ├── LICENSE
@@ -70,7 +66,7 @@ Using a **Lazy Loading** design for LoRA adapters, the system dynamically downlo
 
 To set up the Qwen-Image-Edit-2511-LoRAs-Fast-Lazy-Load environment locally, configure your system according to the specifications below. A modern CUDA-enabled GPU is required.
 
-* **Python Version:** Python **3.14** is required (`requires-python = ">=3.14"`); the bundled `.python-version` pins **3.14**.
+* **Python Version:** Python **3.12** or newer is required to run the app; the Hugging Face Space pins **3.12**, while `pyproject.toml` targets **3.14** for the `uv` workflow.
 * **PyTorch Version:** `torch==2.11.0` or above is required for better compatibility.
 * **CUDA Version:** CUDA **13.0** is recommended (`--extra-index-url https://download.pytorch.org/whl/cu130`), matching the environment used on the live Hugging Face demo.
 
@@ -108,7 +104,7 @@ uv run app.py
 Upgrade your local package manager:
 
 ```bash
-pip install "pip>=26.2.1"
+pip install "pip>=26.3"
 
 ```
 
@@ -126,14 +122,14 @@ pip install -r requirements.txt
 --extra-index-url https://download.pytorch.org/whl/cu130
 torch==2.11.0
 torchvision==0.26.0
-transformers==5.14.1
+transformers>=5.14.1
 accelerate==1.14.0
-diffusers==0.39.0
+diffusers==0.43.0
 peft==0.19.1
-gradio==6.30.0
+gradio==6.32.0
 av==17.1.0
 spaces>=0.51.3
-huggingface-hub==1.24.0
+huggingface-hub>=2.5.0
 kernels>=0.16.0
 ```
 
